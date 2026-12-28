@@ -97,17 +97,15 @@ The verifier fails unless all of these are observed:
 
 Until that run succeeds with a private `OPENAI_API_KEY`, the portfolio deliberately labels external OpenAI execution as **pending**, not verified.
 
-## Current deployment verification
+## Current deployment verification — December 28, 2026
 
-Railway production service `ai-support-portfolio` reported a terminal **SUCCESS** deployment for the upgraded application and served HTTP 200 responses on Streamlit health endpoints. The public domain remains:
+The public recruiter-facing website is hosted on [GitHub Pages](https://danecodesnc.github.io/dane-agentic-ai-support-portfolio/). GitHub Actions reported successful browser verification, Pages deployment, Python portfolio tests, and the original n8n container workflow. The public site was opened and tested: the logo and Avalara experience section loaded, the sample authentication investigation produced the expected diagnosis, and all 20 curated synthetic evaluation cases passed with zero missed required human reviews.
 
-`https://ai-support-portfolio-production.up.railway.app`
+The website is a browser-only synthetic simulation, not a production customer system or live LLM service. The preserved FastAPI and Streamlit implementations run locally. The local HTTP contract for the newer n8n integration was verified separately; execution of that particular workflow in an actual n8n runtime has not been verified.
 
-The hosted application is intentionally the Streamlit recruiter-facing surface; the FastAPI application remains verified through automated TestClient regression tests rather than being exposed as a second public Railway process.
+### Historical deployment
 
-## Deployment hygiene
-
-The reviewer-facing Railway production environment was cleaned after verification so temporary n8n proof/debug services are not part of the final hosted portfolio. The live `ai-support-portfolio` service remains the production deployment used by reviewers.
+Earlier versions used Railway to host Streamlit. That retired endpoint is no longer the public demo and should not be used. GitHub Pages is now the canonical public address.
 
 ## Interview rule
 

@@ -4,9 +4,9 @@
 
 Open the live demo:
 
-**https://ai-support-portfolio-production.up.railway.app**
+**https://danecodesnc.github.io/dane-agentic-ai-support-portfolio/**
 
-Nothing needs to be installed. Open the link, choose a tab, and click a button.
+This browser-only simulation uses fictional records. Nothing needs to be installed. Open the link, choose one of the seven visible examples, and click its action button.
 
 ## What the portfolio does
 
@@ -27,11 +27,11 @@ This is not just a picture of a workflow. The repository automatically launches 
 ## Easy demo
 
 1. Open the live portfolio.
-2. Choose **Support Helper**.
+2. Choose **Find the problem**.
 3. Leave the sample ticket exactly as it is.
-4. Click **Analyze Support Ticket**.
+4. Click **Analyze customer issue**.
 5. Read the plain-English result.
-6. Try **API Error Helper** with **401** selected.
+6. Try **Check a connection** with **401** selected.
 
 ## What has actually been tested
 
