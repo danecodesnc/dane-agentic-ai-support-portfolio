@@ -30,9 +30,12 @@ def main() -> int:
 
     checks = {
         "live_mode": result.get("mode") == "live_llm",
-        "provider_model_reported": bool(result.get("model")),
+        "provider_model_reported": bool(result.get("provider_model")),
+        "provider_response_id_reported": bool(result.get("provider_response_id")),
+        "completed_without_round_limit": result.get("completed") is True,
         "final_text_present": bool((result.get("final_text") or "").strip()),
-        "function_call_observed": bool(tools_used),
+        "function_call_observed": bool(tools_used) and any(event.get("status") == "ok" for event in result.get("tool_events", [])),
+        "no_external_action": telemetry.get("external_action_taken") is False,
         "input_tokens_recorded": int(telemetry.get("input_tokens", 0) or 0) > 0,
         "output_tokens_recorded": int(telemetry.get("output_tokens", 0) or 0) > 0,
         "latency_recorded": float(telemetry.get("latency_ms", 0) or 0) > 0,
@@ -41,7 +44,8 @@ def main() -> int:
     passed = all(checks.values())
     safe_summary = {
         "verification": "PASS" if passed else "FAIL",
-        "model": result.get("model"),
+        "model": result.get("provider_model"),
+        "provider_response_id": result.get("provider_response_id"),
         "tools_used": tools_used,
         "telemetry": telemetry,
         "checks": checks,

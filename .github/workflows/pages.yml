@@ -37,8 +37,11 @@ jobs:
         run: |
           node --check docs/app.js
           node --check docs/engine.mjs
+          node --check docs/quality.mjs
+          node --check docs/tour.mjs
+          node --check docs/mini-workflow.mjs
       - name: Browser engine regression tests
-        run: node --test docs/engine.test.mjs
+        run: node --test docs/engine.test.mjs docs/quality.test.mjs docs/tour.test.mjs docs/mini-workflow.test.mjs
       - name: Confirm static assets
         run: |
           test -s docs/index.html

@@ -21,7 +21,7 @@ CUSTOMERS = {
     "CUST-202": {"plan": "Business", "environment": "production", "integration": "REST API"},
     "CUST-303": {"plan": "Enterprise", "environment": "production", "integration": "SAML SSO + SCIM", "workspace": "acme-demo"},
 }
-STATUS = {"state": "operational", "incidents": []}
+STATUS = {"state": "synthetic_fixture_only_not_live", "incidents": []}
 LOGS = [
     {"customer_id": "CUST-101", "status": 401, "message": "invalid api key", "request_id": "req-demo-401-a"},
     {"customer_id": "CUST-101", "status": 401, "message": "authorization rejected", "request_id": "req-demo-401-b"},
@@ -57,13 +57,13 @@ class Investigation(BaseModel):
     telemetry: dict
 
 
-def _customer_id(ticket: str) -> str:
+def _customer_id(ticket: str) -> str | None:
     m = re.search(r"CUST-\d+", ticket.upper())
     if m:
         return m.group(0)
     if "acme" in ticket.lower() or "saml" in ticket.lower() or "scim" in ticket.lower():
         return "CUST-303"
-    return "CUST-101"
+    return None
 
 
 def _search_kb(ticket: str) -> list[dict]:
@@ -79,7 +79,7 @@ def _search_kb(ticket: str) -> list[dict]:
 def _classify(ticket: str, logs: list[dict]):
     t = ticket.lower()
     log_text = " ".join(str(x).lower() for x in logs)
-    if "production down" in t or "complete outage" in t:
+    if any(term in t for term in HIGH_RISK_TERMS):
         return "P1", "availability", 0.97, ["Service availability incident"], ["Confirm blast radius", "Escalate to an incident owner", "Preserve request IDs and timestamps"]
     if any(x in t for x in ["saml", "scim", "identity provider", "idp", "workspace"]) and any(x in t for x in ["access", "missing", "provision", "authenticate", "login"]):
         identity = diagnose_sso_scim(ticket)
@@ -90,9 +90,9 @@ def _classify(ticket: str, logs: list[dict]):
             [identity["likely_cause"]],
             identity["checks"],
         )
-    if "401" in t or "unauthorized" in t or "invalid api key" in log_text:
+    if "401" in t or "unauthorized" in t or "credential rejected" in t:
         return "P2", "authentication", 0.94, ["Stale or mismatched production credential", "Credential rotation did not propagate to the production runtime"], ["Compare the production Authorization header to the working Postman request", "Verify the secret source/environment", "Use request IDs to confirm the rejected credential path"]
-    if "504" in t or "timeout" in t or "upstream timeout" in log_text:
+    if "504" in t or "timeout" in t:
         return "P2", "performance", 0.90, ["Upstream latency or timeout"], ["Capture request IDs and durations", "Check service health", "Review bounded retry/backoff behavior"]
     if "429" in t:
         return "P3", "rate_limit", 0.91, ["Rate limit exceeded"], ["Inspect Retry-After", "Add exponential backoff with jitter", "Reduce burst concurrency"]
@@ -121,7 +121,8 @@ def investigate(ticket: str, simulate_tool_failure: bool = False) -> Investigati
         tool_errors.append("query_logs synthetic failure: diagnostic evidence unavailable")
         guardrails.append("tool_failure_requires_human_review")
     else:
-        logs = [x for x in LOGS if x["customer_id"] == cid]
+        relevant_status = 401 if re.search(r"\b401\b|unauthorized|api key|credential|secret rotation", ticket, re.I) else 504 if re.search(r"\b504\b|timeout|upstream latency", ticket, re.I) else 403 if re.search(r"saml|scim|identity provider|idp|workspace", ticket, re.I) else None
+        logs = [x for x in LOGS if cid and relevant_status and x["customer_id"] == cid and x["status"] == relevant_status]
 
     if was_truncated:
         guardrails.append("input_truncated_to_configured_budget")

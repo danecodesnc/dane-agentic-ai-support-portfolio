@@ -152,6 +152,9 @@ def run_live_investigation(ticket: str) -> dict[str, Any]:
     cached_tokens = 0
     context_documents = 0
     final_text = ""
+    provider_model = None
+    provider_response_id = None
+    completed = False
 
     for round_number in range(1, MAX_TOOL_ROUNDS + 1):
         input_items = _bound_context(input_items)
@@ -164,6 +167,8 @@ def run_live_investigation(ticket: str) -> dict[str, Any]:
             max_output_tokens=MAX_OUTPUT_TOKENS,
         )
 
+        provider_model = getattr(response, "model", None) or provider_model
+        provider_response_id = getattr(response, "id", None) or provider_response_id
         usage = getattr(response, "usage", None)
         input_tokens += int(getattr(usage, "input_tokens", 0) or 0)
         output_tokens += int(getattr(usage, "output_tokens", 0) or 0)
@@ -173,6 +178,7 @@ def run_live_investigation(ticket: str) -> dict[str, Any]:
         calls = [item for item in response.output if getattr(item, "type", None) == "function_call"]
         if not calls:
             final_text = response.output_text
+            completed = bool(final_text.strip())
             break
 
         for call in calls:
@@ -210,10 +216,18 @@ def run_live_investigation(ticket: str) -> dict[str, Any]:
 
     latency_ms = round((time.perf_counter() - started) * 1000, 1)
     estimated_cost = estimate_cost_usd(input_tokens, output_tokens)
+    offline_policy = offline.investigate(bounded_ticket)
+    review_required = offline_policy.human_approval_required or not completed or any(e["status"] != "ok" for e in tool_events)
     return {
         "mode": "live_llm",
         "request_id": request_id,
         "model": MODEL,
+        "provider_model": provider_model,
+        "provider_response_id": provider_response_id,
+        "completed": completed,
+        "human_approval_required": review_required,
+        "policy_severity": offline_policy.severity,
+        "external_action_taken": False,
         "final_text": final_text,
         "tools_used": tools_used,
         "tool_events": tool_events,

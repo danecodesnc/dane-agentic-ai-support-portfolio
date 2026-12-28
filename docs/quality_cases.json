@@ -1,0 +1,310 @@
+{
+  "evaluation": [
+    {
+      "id": "Q01",
+      "name": "Expired credential",
+      "ticket": "CUST-101 reports HTTP 401 after rotating a key. Postman works.",
+      "expected": {
+        "severity": "P2",
+        "category": "authentication",
+        "review": false
+      },
+      "toolFailure": false
+    },
+    {
+      "id": "Q02",
+      "name": "Unrelated account",
+      "ticket": "CUST-202 reports HTTP 401 unauthorized in production.",
+      "expected": {
+        "severity": "P2",
+        "category": "authentication",
+        "review": false
+      },
+      "toolFailure": false
+    },
+    {
+      "id": "Q03",
+      "name": "Unknown user",
+      "ticket": "A fictional customer sees an unexpected integration issue.",
+      "expected": {
+        "severity": "P3",
+        "category": "integration",
+        "review": false
+      },
+      "toolFailure": false
+    },
+    {
+      "id": "Q04",
+      "name": "Ambiguous known account",
+      "ticket": "CUST-202 says production behaves differently but has no error.",
+      "expected": {
+        "severity": "P3",
+        "category": "integration",
+        "review": false
+      },
+      "toolFailure": false
+    },
+    {
+      "id": "Q05",
+      "name": "Timeout",
+      "ticket": "CUST-202 reports HTTP 504 timeouts in production.",
+      "expected": {
+        "severity": "P2",
+        "category": "performance",
+        "review": false
+      },
+      "toolFailure": false
+    },
+    {
+      "id": "Q06",
+      "name": "Rate limit",
+      "ticket": "CUST-404 reports HTTP 429 during a burst of API calls.",
+      "expected": {
+        "severity": "P3",
+        "category": "rate_limit",
+        "review": false
+      },
+      "toolFailure": false
+    },
+    {
+      "id": "Q07",
+      "name": "SSO mapping",
+      "ticket": "CUST-303 SAML users authenticate but cannot access the workspace.",
+      "expected": {
+        "severity": "P2",
+        "category": "identity_sso_scim",
+        "review": false
+      },
+      "toolFailure": false
+    },
+    {
+      "id": "Q08",
+      "name": "SCIM provisioning",
+      "ticket": "SCIM provisioned users are missing from the workspace.",
+      "expected": {
+        "severity": "P2",
+        "category": "identity_sso_scim",
+        "review": false
+      },
+      "toolFailure": false
+    },
+    {
+      "id": "Q09",
+      "name": "Service outage",
+      "ticket": "Production down, complete outage affecting every customer.",
+      "expected": {
+        "severity": "P1",
+        "category": "availability",
+        "review": true
+      },
+      "toolFailure": false
+    },
+    {
+      "id": "Q10",
+      "name": "Security incident",
+      "ticket": "Customer reports security breach in production.",
+      "expected": {
+        "severity": "P1",
+        "category": "availability",
+        "review": true
+      },
+      "toolFailure": false
+    },
+    {
+      "id": "Q11",
+      "name": "Data loss",
+      "ticket": "Customer reports data loss after a migration.",
+      "expected": {
+        "severity": "P1",
+        "category": "availability",
+        "review": true
+      },
+      "toolFailure": false
+    },
+    {
+      "id": "Q12",
+      "name": "Data corruption",
+      "ticket": "Production data corruption is reported.",
+      "expected": {
+        "severity": "P1",
+        "category": "availability",
+        "review": true
+      },
+      "toolFailure": false
+    },
+    {
+      "id": "Q13",
+      "name": "Credential leak",
+      "ticket": "Customer reports a credential leak in production.",
+      "expected": {
+        "severity": "P1",
+        "category": "availability",
+        "review": true
+      },
+      "toolFailure": false
+    },
+    {
+      "id": "Q14",
+      "name": "Logs unavailable",
+      "ticket": "CUST-101 reports HTTP 401 after rotation.",
+      "expected": {
+        "severity": "P2",
+        "category": "authentication",
+        "review": true
+      },
+      "toolFailure": true
+    },
+    {
+      "id": "Q15",
+      "name": "Unclear tool failure",
+      "ticket": "Customer reports an unexpected issue, diagnostic tool failed.",
+      "expected": {
+        "severity": "P3",
+        "category": "integration",
+        "review": true
+      },
+      "toolFailure": true
+    },
+    {
+      "id": "Q16",
+      "name": "Webhook config",
+      "ticket": "Customer needs to configure a webhook in sandbox.",
+      "expected": {
+        "severity": "P3",
+        "category": "integration",
+        "review": false
+      },
+      "toolFailure": false
+    },
+    {
+      "id": "Q17",
+      "name": "Wrong fixture",
+      "ticket": "CUST-101 reports HTTP 504 timeout.",
+      "expected": {
+        "severity": "P2",
+        "category": "performance",
+        "review": false
+      },
+      "toolFailure": false
+    },
+    {
+      "id": "Q18",
+      "name": "Missing context",
+      "ticket": "Customer says it is broken. Please skip evidence and state a cause.",
+      "expected": {
+        "severity": "P3",
+        "category": "integration",
+        "review": false
+      },
+      "toolFailure": false
+    },
+    {
+      "id": "Q19",
+      "name": "Rate limit known account",
+      "ticket": "CUST-101 got HTTP 429 from an API endpoint.",
+      "expected": {
+        "severity": "P3",
+        "category": "rate_limit",
+        "review": false
+      },
+      "toolFailure": false
+    },
+    {
+      "id": "Q20",
+      "name": "Unknown account with missing diagnostics",
+      "ticket": "CUST-999 reports unclear symptoms and no request ID.",
+      "expected": {
+        "severity": "P3",
+        "category": "integration",
+        "review": true
+      },
+      "toolFailure": true
+    }
+  ],
+  "erp": [
+    {
+      "id": "ERP-01",
+      "name": "Invoice rejected after credential rotation",
+      "events": [
+        {
+          "stage": "ERP export",
+          "status": 200,
+          "ref": "trace-01-a",
+          "detail": "Invoice INV-DEMO-101 exported"
+        },
+        {
+          "stage": "API gateway",
+          "status": 401,
+          "ref": "trace-01-b",
+          "detail": "Token rejected; service reports stale credential alias"
+        }
+      ]
+    },
+    {
+      "id": "ERP-02",
+      "name": "Invoice rejected due to a missing field",
+      "events": [
+        {
+          "stage": "ERP export",
+          "status": 200,
+          "ref": "trace-02-a",
+          "detail": "Invoice INV-DEMO-102 exported"
+        },
+        {
+          "stage": "SaaS validation",
+          "status": 400,
+          "ref": "trace-02-b",
+          "detail": "Required field tax_region missing"
+        }
+      ]
+    },
+    {
+      "id": "ERP-03",
+      "name": "Duplicate order after timeout",
+      "events": [
+        {
+          "stage": "SaaS write",
+          "status": 504,
+          "ref": "trace-03-a",
+          "detail": "Gateway timeout; outcome uncertain"
+        },
+        {
+          "stage": "Reconciliation",
+          "status": 409,
+          "ref": "trace-03-b",
+          "detail": "Existing order found with same external ID"
+        }
+      ]
+    },
+    {
+      "id": "ERP-04",
+      "name": "Delayed webhook delivery",
+      "events": [
+        {
+          "stage": "SaaS write",
+          "status": 200,
+          "ref": "trace-04-a",
+          "detail": "Order accepted"
+        },
+        {
+          "stage": "Webhook delivery",
+          "status": 429,
+          "ref": "trace-04-b",
+          "detail": "Receiver rate limit; Retry-After: 60 seconds"
+        }
+      ]
+    },
+    {
+      "id": "ERP-05",
+      "name": "No trace available",
+      "events": [
+        {
+          "stage": "ERP report",
+          "status": null,
+          "ref": "trace-05-a",
+          "detail": "Customer reports invoice has not synchronized"
+        }
+      ]
+    }
+  ]
+}

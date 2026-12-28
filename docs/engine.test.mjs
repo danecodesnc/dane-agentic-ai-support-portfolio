@@ -114,7 +114,7 @@ test("site includes all five accessible interactive panels",()=>{
     assert.match(html,new RegExp('id="tab-'+id+'"'));
     assert.match(html,new RegExp('id="panel-'+id+'"'));
   }
-  assert.match(html,/type="module" src="\.\/app\.js"/);
+  assert.match(html,/type="module" src="\.\/app\.js(?:\?[^"]*)?"/);
   assert.match(html,/Browser demos use deterministic JavaScript/i);
 });
 
@@ -163,7 +163,7 @@ test("diagnostic URL lengths are bounded",()=>{
 test("HTML includes custom-reset UX, reviewer tour and stable accessible tabs",()=>{
   const html=readFileSync(new URL("./index.html",import.meta.url),"utf8");
   assert.match(html,/id="reset-investigation"/);
-  assert.match(html,/60-SECOND TOUR/);
+  assert.match(html,/QUICK GUIDE/);
   assert.match(html,/id="workspace"/);
   assert.match(html,/aria-selected="true"/);
   assert.match(html,/No external writes|no external writes/i);

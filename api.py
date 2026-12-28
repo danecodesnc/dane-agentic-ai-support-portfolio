@@ -133,3 +133,23 @@ def incident_decision(request: IncidentDecisionRequest) -> dict:
 @app.post("/api/diagnose")
 def api_diagnose(request: DiagnosticRequest) -> dict:
     return diagnose(request.status_code, request.url)
+
+@app.get('/evaluation/offline')
+def evaluation_offline() -> dict:
+    from support_operations.quality import evaluate_offline
+    return evaluate_offline()
+
+
+@app.get('/erp/cases')
+def erp_cases() -> dict:
+    from support_operations.quality import DATA
+    return {'cases': [{'id': c['id'], 'name': c['name']} for c in DATA['erp']], 'synthetic': True}
+
+
+@app.get('/erp/investigate/{case_id}')
+def erp_investigate(case_id: str) -> dict:
+    from support_operations.quality import DATA, investigate_erp
+    case = next((c for c in DATA['erp'] if c['id'] == case_id), None)
+    if not case:
+        raise HTTPException(status_code=404, detail='Unknown fictional integration case.')
+    return {'case': case, 'result': investigate_erp(case['events'])}

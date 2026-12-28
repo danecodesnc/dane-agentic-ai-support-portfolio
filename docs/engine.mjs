@@ -263,7 +263,7 @@ export function diagnoseApi(status,url="https://api.example.test/v1/resource") {
 export function routeIncident(ticket) {
   if (typeof ticket!=="string" || ticket.trim().length<5) throw new Error("Describe the incident in at least five characters.");
   const t=ticket.toLowerCase();
-  if (["production down","complete outage","security breach","data loss"].some(x=>t.includes(x)))
+  if (["production down","complete outage","security breach","data loss","data corruption","credential leak"].some(x=>t.includes(x)))
     return {severity:"P1",route:"human_escalation_preview",human_approval_required:true,reason:"High-risk signal"};
   if (["401","504","multiple customers","degraded"].some(x=>t.includes(x)))
     return {severity:"P2",route:"senior_support_review",human_approval_required:false,reason:"Material technical impact"};

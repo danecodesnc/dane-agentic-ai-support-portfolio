@@ -1,0 +1,10 @@
+{
+  "name": "Synthetic support investigation via FastAPI",
+  "nodes": [
+    {"id":"trigger","name":"Start synthetic test","type":"n8n-nodes-base.manualTrigger","typeVersion":1,"position":[0,0],"parameters":{}},
+    {"id":"request","name":"Call local support API","type":"n8n-nodes-base.httpRequest","typeVersion":4.2,"position":[260,0],"parameters":{"method":"POST","url":"http://127.0.0.1:8000/agent/investigate","sendBody":true,"specifyBody":"json","jsonBody":"{ \"ticket\": \"Customer CUST-101 reports HTTP 401 after rotating credentials. Postman works.\", \"mode\": \"offline\" }","options":{"timeout":10000}}},
+    {"id":"validate","name":"Validate and route without writes","type":"n8n-nodes-base.code","typeVersion":2,"position":[520,0],"parameters":{"jsCode":"const data = $json.result; if ($json.mode !== 'offline' || !data || data.telemetry?.external_action_taken !== false || !['P1','P2','P3','P4'].includes(data.severity)) throw new Error('Fail closed: unexpected or unsafe response'); return [{json:{verification:'PASS',severity:data.severity,category:data.category,route:data.human_approval_required?'human_review_preview':'support_recommendation',external_action_taken:false,request_id:data.telemetry.request_id}}];"}}
+  ],
+  "connections": {"Start synthetic test":{"main":[[{"node":"Call local support API","type":"main","index":0}]]},"Call local support API":{"main":[[{"node":"Validate and route without writes","type":"main","index":0}]]}},
+  "active":false,"settings":{"executionOrder":"v1"},"pinData":{}
+}

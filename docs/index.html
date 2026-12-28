@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09152a">
+  <meta name="theme-color" content="#f9f7f1">
   <meta name="description" content="Dane Edwards' interactive technical support operations portfolio: synthetic API troubleshooting, engineering handoffs, incident escalation and support analytics.">
   <title>Dane Edwards | AI Support Operations Portfolio</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./app.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=experience-1">
+  <script type="module" src="./app.js?v=experience-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#workspace">Skip to interactive demos</a>
   <header class="site-header">
     <div class="shell navline">
-      <a class="brand" href="#top" aria-label="Dane Edwards portfolio home"><span class="brand-mark">DE<span class="brand-dot">.</span></span><span class="brand-title">Dane Edwards <small>AI SUPPORT OPERATIONS</small></span></a>
+      <a class="brand" href="#top" aria-label="Dane Edwards portfolio home"><img class="brand-logo" src="./dane-edwards-logo.png" width="72" height="72" alt=""><span class="brand-title">Dane Edwards <small>ENTERPRISE SUPPORT · APPLIED AI</small></span></a>
       <nav aria-label="Main navigation" class="header-nav">
-        <a href="#workspace">Demos</a><a href="#how-it-works">Architecture</a><a class="nav-code" href="https://github.com/danecodesnc/dane-agentic-ai-support-portfolio" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a>
+        <a href="#experience">My experience</a><a href="#workspace">Try the demos</a><a href="#how-it-works">How it works</a><a class="nav-code" href="https://github.com/danecodesnc/dane-agentic-ai-support-portfolio" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a>
       </nav>
     </div>
   </header>
@@ -23,85 +23,143 @@
   <main id="top">
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-content">
-        <div class="eyebrow"><span class="status-pulse" aria-hidden="true"></span> INTERACTIVE • BROWSER-BASED PORTFOLIO</div>
-        <h1 id="hero-title">Enterprise support, <span class="gradient-text">engineered for clarity.</span></h1>
-        <p class="hero-description">Explore real-world enterprise support patterns through fictional tickets: API diagnostics, structured troubleshooting, customer updates and human-reviewed escalation. Built on support and technical account management experience.</p>
+        <div class="eyebrow">A little about me</div>
+        <h1 id="hero-title">Hi, I’m Dane Edwards.<br><span class="gradient-text">I help people get software working again.</span></h1>
+        <p class="hero-description">I’m a customer-facing technology professional with over 10 years of experience. At Avalara, I spent nearly four years supporting AvaTax for Communications remotely, investigating difficult enterprise software issues, and leading a small team of experienced support engineers.</p>
+        <p class="hero-description hero-project-intro">I enjoy figuring out why something stopped working and making the answer easy to understand. I built this portfolio to show how I bring that same approach to AI, automation and modern software support.</p>
+        <div class="hero-skills" aria-label="My core skills">
+          <h2>What I bring to the table</h2>
+          <dl>
+            <div><dt>Technical support</dt><dd>Problem-solving, urgent customer issues and clear communication.</dd></div>
+            <div><dt>Software integrations</dt><dd>API troubleshooting, logs, Postman and read-only SQL.</dd></div>
+            <div><dt>Applied AI &amp; automation</dt><dd>Independent projects using Python, n8n, testing and human review.</dd></div>
+          </dl>
+        </div>
         <div class="hero-actions">
-          <a href="#workspace" class="btn btn-primary">Explore the demos <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/danecodesnc/dane-agentic-ai-support-portfolio" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View source code ↗</a>
-          <a href="#how-it-works" class="hero-text-link">Review architecture ↓</a>
+          <a href="#workspace" class="btn btn-primary">Try the demos <span aria-hidden="true">↓</span></a>
+          <a href="https://github.com/danecodesnc/dane-agentic-ai-support-portfolio" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View my code ↗</a>
+          <a href="#how-it-works" class="hero-text-link">Explore technical details ↓</a>
         </div>
-        <div class="expertise"><span>REST / SOAP APIs</span><span>Escalations & RCA</span><span>Human-in-the-loop</span><span>Applied AI tooling</span></div>
+        <p class="hero-note">These examples are fictional, but the support approach comes from my experience working with enterprise customers. <a href="#experience">Read about my work at Avalara ↓</a></p>
       </div>
-      <div class="hero-graphic" aria-hidden="true">
-        <div class="glow-ring"></div><div class="graphic-card">
-          <div class="graphic-card-header"><span class="tiny-dots"><i></i><i></i><i></i></span><span>support_investigation</span><span class="graphic-online">● SIMULATION</span></div>
-          <div class="graphic-code"><p><em>01</em> <b>INPUT</b> customer.report</p><p><em>02</em> <b>CHECK</b> synthetic.evidence</p><p><em>03</em> <b>CLASSIFY</b> priority + risk</p><p><em>04</em> <b>PROPOSE</b> resolution.steps</p><p><em>05</em> <b>REQUIRE</b> human.approval</p></div>
-          <div class="graphic-summary"><span>Decision trace</span><strong>Explainable & bounded</strong><small>NO EXTERNAL ACTIONS</small></div>
-        </div>
+      <div class="tour-preview" aria-labelledby="tour-heading">
+        <div class="tour-top"><div><span class="mini-eyebrow">A quick look at my work</span><h2 id="tour-heading">Watch the workflow in action</h2></div><span class="tour-silent">Plays without sound</span></div>
+        <div class="tour-options" aria-label="Choose a walkthrough"><button type="button" data-tour="support" aria-pressed="true">Fix a connection</button><button type="button" data-tour="integration" aria-pressed="false">Find a failed order</button><button type="button" data-tour="reliability" aria-pressed="false">Check reliability</button></div>
+        <div class="tour-stage" id="tour-stage"><div class="tour-browser"><span class="tiny-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="tour-tag">CUSTOMER ISSUE</span><span class="graphic-online">SIMULATION</span></div><div class="mini-workflow" id="mini-workflow">
+          <div class="mini-ticket"><span class="mini-label">INCOMING CUSTOMER REPORT</span><p id="mini-report">Our software stopped signing in after we changed our access key. Can you help?</p></div>
+          <div class="mini-row"><button type="button" id="mini-run" class="mini-btn">Investigate issue</button><button type="button" id="mini-next" class="mini-btn mini-secondary" disabled>Prepare customer update</button></div>
+          <div class="mini-output" id="mini-result" aria-live="off"><span class="mini-label">RESULT</span><p>Waiting for investigation…</p></div>
+          <div class="mini-output mini-draft" id="mini-draft" aria-live="off"><span class="mini-label">CUSTOMER UPDATE</span><p>Waiting for results…</p></div>
+          <span class="mini-pointer" id="mini-pointer" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M4 2l15 13-8 1-3 7-4-21z" fill="#fff" stroke="#0b1b2c" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+        </div></div>
+        <p class="tour-caption" id="tour-caption">Start with a real support problem, using fictional records.</p>
+        <div class="tour-bottom"><div class="tour-controls"><button type="button" class="btn btn-soft btn-small" id="tour-play" aria-label="Pause walkthrough">Pause</button><button type="button" class="btn btn-soft btn-small" id="tour-replay">Replay</button><span id="tour-step" aria-live="off">1 of 3</span></div><button class="btn btn-primary btn-small" id="tour-open" type="button">Try the interactive demo</button></div>
+        <div class="tour-track" aria-hidden="true"><span id="tour-progress"></span></div>
+        <p class="tour-disclaimer">The cursor performs real clicks using the same local support rules as the full demo. It loops when visible. Pause any time. Fictional data; no sound or live AI model required.</p>
       </div>
     </section>
 
+    <section id="experience" class="shell experience-section" aria-labelledby="experience-title">
+      <div class="experience-kicker"><span class="section-label">Professional experience</span><span class="experience-date">Dec 2021 – Aug 2025 · Remote</span></div>
+      <h2 id="experience-title">My work at Avalara</h2>
+      <p class="experience-lead">I supported <strong>AvaTax for Communications</strong>, a tax calculation platform used by communications businesses. I handled some of the most complex support escalations, working directly with Engineering, Product and QA to investigate and resolve issues.</p>
+      <div class="experience-columns">
+        <article class="experience-story"><h3>What I did day to day</h3>
+          <ul class="experience-list">
+            <li><strong>Advanced technical support:</strong> debugged production issues, reproduced integration failures, investigated logs and request data, and coordinated difficult customer escalations through resolution.</li>
+            <li><strong>Team leadership:</strong> supported and mentored a core team of three to four experienced support engineers, reviewed troubleshooting approaches, and helped communicate technical findings clearly.</li>
+            <li><strong>Software connections:</strong> used Postman to troubleshoot REST and SOAP APIs, including older integration interfaces; worked with JSON, SFTP, cloud systems, and read-only SQL.</li>
+            <li><strong>Customer communication:</strong> tracked support cases in Salesforce, kept customers informed, coordinated next steps with engineers, and strengthened support documentation.</li>
+          </ul>
+        </article>
+        <article class="experience-product"><h3>What does AvaTax for Communications do?</h3><p>Imagine a phone, internet or cable company preparing a customer’s bill. Different locations and services can mean different taxes, fees and surcharges. AvaTax for Communications helps the billing system calculate those amounts automatically.</p>
+          <div class="product-flow" aria-label="Example of a communications tax calculation"><div><b>1</b><span><strong>Customer’s billing system</strong><small>Sends the service, charge and location information.</small></span></div><div><b>2</b><span><strong>Communications tax engine</strong><small>Applies the relevant tax and regulatory rules.</small></span></div><div><b>3</b><span><strong>Tax results</strong><small>Returns the calculated amounts to the billing system.</small></span></div></div>
+          <p class="experience-source">Public product information: <a href="https://developer.avalara.com/products/communications/" target="_blank" rel="noopener noreferrer">Avalara developer overview ↗</a> · <a href="https://developer.avalara.com/products/communications/integration-guides/dev-guide_rest_v2/calculate-taxes/" target="_blank" rel="noopener noreferrer">Example API workflow ↗</a></p>
+        </article>
+      </div>
+      <p class="experience-bridge"><strong>Why this portfolio:</strong> the demos below apply my support experience to modern AI-assisted workflows, using entirely fictional customer issues and records. They are independent projects, not Avalara products or internal systems.</p>
+    </section>
+
+    <section class="shell plain-overview" aria-label="What this portfolio does">
+      <div class="plain-heading"><span class="section-label">My approach</span><h2>How I work through a customer problem</h2><p>Imagine a customer cannot send an invoice from one application to another. Here's how support can help.</p></div>
+      <div class="plain-cards"><article><span>1 · Find the problem</span><h3>What went wrong?</h3><p>Review the customer's report and relevant records, then identify the failed connection or missing information.</p></article><article><span>2 · Explain it clearly</span><h3>What should happen next?</h3><p>Create a simple customer update and a detailed note for engineers, so neither team has to start over.</p></article><article><span>3 · Keep people in control</span><h3>Is human help needed?</h3><p>Flag risky or uncertain cases for human review. No customer systems are changed in this demonstration.</p></article></div>
+      <p class="plain-note"><strong>Why it matters:</strong> fewer missed details, clearer handoffs and a repeatable process. The interactive examples below use fictional records; they do not demonstrate actual customer results.</p>
+    </section>
     <div class="shell">
       <div class="notice" role="note"><span class="notice-icon" aria-hidden="true">ⓘ</span><div><strong>Safe, self-contained simulation.</strong> All customer records, logs, metrics and incidents are fictional. Browser demos use deterministic JavaScript, not live LLM inference or a Python backend. Inputs stay in this browser session; no external writes are made. Please do not enter real customer information or secrets. <a href="#how-it-works">How it works</a>.</div></div>
     </div>
 
     <section id="workspace" class="workspace-section shell" aria-labelledby="workspace-title">
-      <div class="section-label">/ INTERACTIVE WORKBENCH</div>
-      <div class="section-heading"><div><h2 id="workspace-title">Explore the support lifecycle</h2><p>Start with the 401 scenario, then inspect the evidence or generate a customer and engineering update.</p></div><span class="tag-live">LOCAL DEMO ENGINE</span></div>
-      <div class="quickstart" aria-label="One-minute reviewer walkthrough"><span class="quickstart-label">60-SECOND TOUR</span><span><b>1</b> Run the 401 demo</span><span><b>2</b> Inspect the synthetic evidence</span><span><b>3</b> Generate an engineering handoff</span><a href="https://github.com/danecodesnc/dane-agentic-ai-support-portfolio/blob/master/REVIEWER_GUIDE.md" target="_blank" rel="noopener noreferrer">Full reviewer guide ↗</a></div>
+      <div class="section-label">Try it yourself</div>
+      <div class="section-heading"><div><h2 id="workspace-title">Try these seven support examples</h2><p>Start with a customer who cannot connect, then inspect the evidence and see what the customer and engineers would receive.</p></div><span class="tag-live">PRACTICE WITH SAMPLE DATA</span></div>
+      <div class="quickstart" aria-label="One-minute reviewer walkthrough"><span class="quickstart-label">QUICK GUIDE</span><span><b>1</b> Start with a customer who cannot connect</span><span><b>2</b> See how the problem is investigated</span><span><b>3</b> See what the customer and engineers receive</span><span><b>4</b> Check how reliably the workflow performs</span><a href="https://github.com/danecodesnc/dane-agentic-ai-support-portfolio/blob/master/REVIEWER_GUIDE.md" target="_blank" rel="noopener noreferrer">Full reviewer guide ↗</a></div>
       <div class="workspace">
-        <div class="tabs" role="tablist" aria-label="Portfolio demos">
-          <button id="tab-investigation" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="panel-investigation" data-tab="investigation"><span>01</span> Investigation</button>
-          <button id="tab-handoff" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-handoff" data-tab="handoff" tabindex="-1"><span>02</span> Engineering handoff</button>
-          <button id="tab-incident" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-incident" data-tab="incident" tabindex="-1"><span>03</span> Incident routing</button>
-          <button id="tab-api" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-api" data-tab="api" tabindex="-1"><span>04</span> API diagnostics</button>
-          <button id="tab-operations" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-operations" data-tab="operations" tabindex="-1"><span>05</span> Support analytics</button>
+        <div class="demo-menu" id="demo-menu">
+          <h3>Choose a demo</h3>
+          <p>All seven examples are shown below. Tap or click any one to open it.</p>
+        <div class="tabs" role="tablist" aria-label="Choose a demo">
+          <button id="tab-investigation" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="panel-investigation" data-tab="investigation"><span class="demo-number">01</span><span class="demo-tab-text"><strong>Find the problem</strong><small>See why a customer needs help.</small></span><span aria-hidden="true" class="demo-arrow">›</span></button>
+          <button id="tab-handoff" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-handoff" data-tab="handoff" tabindex="-1"><span class="demo-number">02</span><span class="demo-tab-text"><strong>Prepare a report</strong><small>Give engineers the details they need.</small></span><span aria-hidden="true" class="demo-arrow">›</span></button>
+          <button id="tab-incident" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-incident" data-tab="incident" tabindex="-1"><span class="demo-number">03</span><span class="demo-tab-text"><strong>Decide how urgent it is</strong><small>Know when a person needs to step in.</small></span><span aria-hidden="true" class="demo-arrow">›</span></button>
+          <button id="tab-api" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-api" data-tab="api" tabindex="-1"><span class="demo-number">04</span><span class="demo-tab-text"><strong>Check a connection</strong><small>Find out why software cannot connect.</small></span><span aria-hidden="true" class="demo-arrow">›</span></button>
+          <button id="tab-operations" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-operations" data-tab="operations" tabindex="-1"><span class="demo-number">05</span><span class="demo-tab-text"><strong>Spot common problems</strong><small>See patterns in customer requests.</small></span><span aria-hidden="true" class="demo-arrow">›</span></button>
+          <button id="tab-erp" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-erp" data-tab="erp" tabindex="-1"><span class="demo-number">06</span><span class="demo-tab-text"><strong>Find a failed order</strong><small>Follow an order between systems.</small></span><span aria-hidden="true" class="demo-arrow">›</span></button>
+          <button id="tab-quality" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-quality" data-tab="quality" tabindex="-1"><span class="demo-number">07</span><span class="demo-tab-text"><strong>Test the workflow</strong><small>See how it performs on sample cases.</small></span><span aria-hidden="true" class="demo-arrow">›</span></button>
         </div>
-        <div class="workbench">
+        </div>
+        <div class="workbench" id="demo-content">
+          <div class="demo-current"><span id="demo-current-label">Demo 1 of 7 · Find the problem</span><a href="#demo-menu">↑ Choose another demo</a></div>
           <section id="panel-investigation" class="panel" role="tabpanel" aria-labelledby="tab-investigation">
-            <div class="panel-intro"><div><span class="mini-eyebrow">END-TO-END WORKFLOW</span><h3>Customer issue investigation</h3><p>Collect bounded evidence, classify impact, identify what is missing and prepare the next support action.</p></div><span class="step-icon" aria-hidden="true">⌕</span></div>
+            <div class="panel-intro"><div><span class="mini-eyebrow">END-TO-END WORKFLOW</span><h3>Customer issue investigation</h3><p>Receive a customer problem, check the clues, determine how serious it is, and suggest what to do next.</p></div><span class="step-icon" aria-hidden="true">⌕</span></div>
             <div class="form-grid">
               <div class="field"><label for="scenario">Sample support scenario</label><select id="scenario"></select><p id="scenario-purpose" class="field-help"></p></div>
               <div class="field"><label for="ticket">Customer report <span class="optional">editable</span></label><textarea id="ticket" rows="5" maxlength="7000" spellcheck="true"></textarea><div class="field-footer"><span>Editing a preset switches to Custom. Use fictional data only.</span><span id="ticket-count">0 / 6,000</span></div></div>
-              <div class="field-action"><button id="analyze" type="button" class="btn btn-primary">Analyze customer issue →</button><button id="reset-investigation" type="button" class="btn btn-soft">Reset to 401 example</button><span class="muted-mini">Synthetic evidence only · no backend connection</span></div>
+              <div class="field-action"><button id="analyze" type="button" class="btn btn-primary">Analyze customer issue →</button><button id="reset-investigation" type="button" class="btn btn-soft">Reset to sign-in example</button><span class="muted-mini">Synthetic evidence only · no backend connection</span></div>
             </div>
             <div id="investigation-output" class="output" aria-live="polite"></div>
           </section>
 
           <section id="panel-handoff" class="panel" role="tabpanel" aria-labelledby="tab-handoff" hidden>
-            <div class="panel-intro"><div><span class="mini-eyebrow">SUPPORT → ENGINEERING</span><h3>Engineering-ready bug report</h3><p>Transform a report into a clear reproduction summary with technical evidence, impact, hypothesis and open questions.</p></div><span class="step-icon" aria-hidden="true">↗</span></div>
+            <div class="panel-intro"><div><span class="mini-eyebrow">SUPPORT → ENGINEERING</span><h3>Prepare a report for the technical team</h3><p>Transform a report into a clear reproduction summary with technical evidence, impact, hypothesis and open questions.</p></div><span class="step-icon" aria-hidden="true">↗</span></div>
             <div class="field"><label for="handoff-ticket">Issue description</label><textarea id="handoff-ticket" rows="5" maxlength="7000"></textarea></div>
-            <div class="field-action"><button class="btn btn-primary" id="generate-handoff" type="button">Generate engineering handoff →</button><span class="muted-mini">Structured, copyable output</span></div>
+            <div class="field-action"><button class="btn btn-primary" id="generate-handoff" type="button">Prepare report →</button><span class="muted-mini">Structured, copyable output</span></div>
             <div id="handoff-output" class="output" aria-live="polite"></div>
           </section>
 
           <section id="panel-incident" class="panel" role="tabpanel" aria-labelledby="tab-incident" hidden>
-            <div class="panel-intro"><div><span class="mini-eyebrow">POLICY & HUMAN OVERSIGHT</span><h3>Incident & escalation router</h3><p>Apply deterministic P1/P2/P3 triage. High-risk cases create an approval preview—not a real escalation.</p></div><span class="step-icon" aria-hidden="true">⚑</span></div>
+            <div class="panel-intro"><div><span class="mini-eyebrow">POLICY & HUMAN OVERSIGHT</span><h3>Decide how urgent the problem is</h3><p>Decide whether the problem is urgent, serious or routine. Serious cases are flagged for human review. Nothing is actually sent.</p></div><span class="step-icon" aria-hidden="true">⚑</span></div>
             <div class="field"><label for="incident-scenario">Incident type</label><select id="incident-scenario"><option value="P2">P2 · Degraded API</option><option value="P1">P1 · Complete platform outage</option><option value="P3">P3 · Routine support request</option></select></div>
             <div class="field"><label for="incident-text">Incident description</label><textarea id="incident-text" rows="4"></textarea></div>
-            <div class="field-action"><button id="route-incident" type="button" class="btn btn-primary">Evaluate incident →</button></div>
+            <div class="field-action"><button id="route-incident" type="button" class="btn btn-primary">Check urgency →</button></div>
             <div id="incident-output" class="output" aria-live="polite"></div>
           </section>
 
           <section id="panel-api" class="panel" role="tabpanel" aria-labelledby="tab-api" hidden>
-            <div class="panel-intro"><div><span class="mini-eyebrow">HTTP & INTEGRATIONS</span><h3>API error diagnostics</h3><p>Review a common status code, the likely failure layer and a practical troubleshooting sequence.</p></div><span class="step-icon" aria-hidden="true">{ }</span></div>
+            <div class="panel-intro"><div><span class="mini-eyebrow">HTTP & INTEGRATIONS</span><h3>Check why software cannot connect</h3><p>Review a common status code, the likely failure layer and a practical troubleshooting sequence.</p></div><span class="step-icon" aria-hidden="true">{ }</span></div>
             <div class="api-fields"><div class="field"><label for="status-code">HTTP response</label><select id="status-code"><option>400</option><option selected>401</option><option>403</option><option>404</option><option>429</option><option>500</option><option>503</option><option>504</option></select></div><div class="field"><label for="api-url">Example endpoint (not contacted)</label><input type="url" id="api-url" value="https://api.example.test/v1/resource"></div></div>
-            <div class="field-action"><button id="diagnose-api" type="button" class="btn btn-primary">Diagnose response →</button></div>
+            <div class="field-action"><button id="diagnose-api" type="button" class="btn btn-primary">Check connection →</button></div>
             <div id="api-output" class="output" aria-live="polite"></div>
           </section>
 
           <section id="panel-operations" class="panel" role="tabpanel" aria-labelledby="tab-operations" hidden>
-            <div class="panel-intro"><div><span class="mini-eyebrow">SYNTHETIC SUPPORT OPERATIONS</span><h3>Support analytics & patterns</h3><p>Explore a fictional ticket queue, deterministic clustering, and sample operational KPIs.</p></div><span class="step-icon" aria-hidden="true">▥</span></div>
+            <div class="panel-intro"><div><span class="mini-eyebrow">SYNTHETIC SUPPORT OPERATIONS</span><h3>Spot common customer problems</h3><p>Explore a fictional ticket queue, deterministic clustering, and sample operational KPIs.</p></div><span class="step-icon" aria-hidden="true">▥</span></div>
             <div id="operations-output" class="output"></div>
+          </section>
+          <section id="panel-erp" class="panel" role="tabpanel" aria-labelledby="tab-erp" hidden>
+            <div class="panel-intro"><div><span class="mini-eyebrow">FICTIONAL ENTERPRISE INTEGRATION</span><h3>Why did the customer’s transaction fail?</h3><p>Follow a sample invoice or order from a business system (ERP) through an API to a SaaS platform. Find the failed step and decide what needs human review. No real systems are connected.</p></div></div>
+            <div class="field"><label for="erp-case">Choose an incident</label><select id="erp-case"></select></div><div class="field-action"><button id="erp-diagnose" class="btn btn-primary" type="button">Investigate transaction →</button></div><div id="erp-output" class="output" aria-live="polite"></div>
+          </section>
+          <section id="panel-quality" class="panel" role="tabpanel" aria-labelledby="tab-quality" hidden>
+            <div class="panel-intro"><div><span class="mini-eyebrow">MEASURED TEST RESULTS</span><h3>How reliable is the support workflow?</h3><p>Run 20 fictional test tickets against predefined expected outcomes. This measures the browser rules, not real-world customer outcomes or live model accuracy.</p></div></div>
+            <div class="field-action"><button id="run-quality" class="btn btn-primary" type="button">Run the test →</button></div><div id="quality-output" class="output" aria-live="polite"></div>
           </section>
         </div>
       </div>
     </section>
 
     <section id="how-it-works" class="about-section shell" aria-labelledby="architecture-title">
-      <div class="section-label">/ ENGINEERING PRINCIPLES</div>
-      <h2 id="architecture-title">Built around evidence, <span class="gradient-text">not guesswork.</span></h2>
+      <div class="section-label">Behind the scenes</div>
+      <h2 id="architecture-title">A closer look at the technical work</h2>
       <p class="about-lead">The public website is deliberately lightweight. The full Python agent, FastAPI service, Streamlit UI, regression tests and n8n workflows remain available in the same GitHub repository for deeper review.</p>
       <div class="principle-grid">
         <article class="principle"><span class="principle-num">01 /</span><h3>Evidence first</h3><p>Request IDs, response codes, service status and missing context are surfaced before root-cause assumptions.</p></article>

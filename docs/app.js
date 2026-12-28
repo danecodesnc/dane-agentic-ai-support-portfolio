@@ -4,6 +4,10 @@ import {
   diagnoseApi, routeIncident, humanDecision, duplicatePatterns, supportMetrics
 } from "./engine.mjs";
 
+import {EVAL_CASES, evaluateCases, ERP_CASES, diagnoseERP} from './quality.mjs';
+import {TOURS, shouldAutoplay} from './tour.mjs';
+import {makeWorkflow} from './mini-workflow.mjs?v=workflow-1';
+
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pretty = value => String(value).replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase());
@@ -21,16 +25,24 @@ function setPanel(name,focus=false) {
     tab.setAttribute("aria-selected",String(active));
     tab.tabIndex=active?0:-1;
     $("panel-"+tab.dataset.tab).hidden=!active;
-    if (active&&focus)tab.focus();
+    if (active) {
+      $("demo-current-label").textContent = "Demo "+(tabButtons.indexOf(tab)+1)+" of "+tabButtons.length+" · "+tab.querySelector("strong").textContent;
+      if (focus) tab.focus();
+    }
   }
 }
 const tabButtons=[...document.querySelectorAll("[data-tab]")];
 tabButtons.forEach((button,index)=>{
-  button.addEventListener("click",()=>setPanel(button.dataset.tab));
+  button.addEventListener("click",()=>{
+    setPanel(button.dataset.tab);
+    if (window.matchMedia("(max-width: 760px)").matches) {
+      $("demo-content").scrollIntoView({block:"start",behavior:"instant"});
+    }
+  });
   button.addEventListener("keydown",event=>{
-    if (!["ArrowLeft","ArrowRight","Home","End"].includes(event.key)) return;
+    if (!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End"].includes(event.key)) return;
     event.preventDefault();
-    const target=event.key==="Home"?0:event.key==="End"?tabButtons.length-1:(index+(event.key==="ArrowRight"?1:-1)+tabButtons.length)%tabButtons.length;
+    const target=event.key==="Home"?0:event.key==="End"?tabButtons.length-1:(index+(["ArrowRight","ArrowDown"].includes(event.key)?1:-1)+tabButtons.length)%tabButtons.length;
     setPanel(tabButtons[target].dataset.tab,true);
   });
 });
@@ -75,9 +87,9 @@ $("analyze").addEventListener("click",()=>{
     const missing=missingInformation(result.ticket);
     const evidenceNames=[...new Set(result.evidence.map(x=>pretty(x.source)))];
     let html=banner(result.human_approval_required?"Human review required — no action taken":"Investigation preview complete");
-    html+='<div class="metrics-grid">'+metric("Priority",result.severity)+metric("Category",pretty(result.category))+metric("Confidence",Math.round(result.confidence*100)+"%")+metric("Evidence match",repro.status)+'</div>';
+    html+='<div class="metrics-grid">'+metric("Priority",result.severity)+metric("Category",pretty(result.category))+metric("Rule score",Math.round(result.confidence*100)+"%")+metric("Evidence match",repro.status)+'</div>';
     html+='<div class="result-grid">';
-    html+=box("Most likely cause",listHtml(result.likely_causes));
+    html+=box("Likely cause to verify",listHtml(result.likely_causes));
     html+=box("Recommended troubleshooting",listHtml(result.troubleshooting_steps,true));
     html+=box("Technical evidence",kv([["Service status",pretty(tech.service_status)],["HTTP / network",tech.http_response],["Request ID",tech.request_id],["Environment",tech.environment],["Endpoint",tech.endpoint]]));
     html+=box("Evidence needed",missing.length?listHtml(missing):'<p>No obvious fields are missing from the report.</p>');
@@ -105,7 +117,7 @@ $("generate-handoff").addEventListener("click",()=>{
     const result=investigate(ticket);
     const report=generateHandoff(result.ticket,result);
     let html=banner("Engineering handoff generated · preview only");
-    html+='<div class="metrics-grid">'+metric("Severity",report.severity)+metric("Confidence",Math.round(report.confidence*100)+"%")+metric("Evidence match",report.reproduction_status)+metric("External actions","0")+'</div>';
+    html+='<div class="metrics-grid">'+metric("Severity",report.severity)+metric("Rule score",Math.round(report.confidence*100)+"%")+metric("Evidence match",report.reproduction_status)+metric("External actions","0")+'</div>';
     html+=codeOutput("Engineering-ready report",formatHandoff(report),"copy-handoff");
     html+='<details class="details"><summary>Structured JSON output</summary><pre>'+esc(JSON.stringify(report,null,2))+'</pre></details>';
     $("handoff-output").innerHTML=html;
@@ -153,7 +165,7 @@ function renderOperations(){
   const m=supportMetrics(),patterns=duplicatePatterns();
   let html=banner("Demonstration metrics — fictional 10-ticket dataset");
   html+='<div class="metrics-grid">'+metric("Open issues",m.open_issues)+metric("First-response SLA",m.first_response_sla_pct+"%")+metric("Median response",m.median_first_response_minutes+" min")+metric("Automated triage",m.automated_triage_pct+"%")+'</div>';
-  html+='<div class="metrics-grid">'+metric("P1 / P2 / P3",m.p1+" / "+m.p2+" / "+m.p3)+metric("Human review cases",m.human_review_cases)+metric("Duplicate groups",m.duplicate_groups_detected)+metric("Avg confidence",m.average_investigation_confidence_pct+"%")+'</div>';
+  html+='<div class="metrics-grid">'+metric("P1 / P2 / P3",m.p1+" / "+m.p2+" / "+m.p3)+metric("Human review cases",m.human_review_cases)+metric("Duplicate groups",m.duplicate_groups_detected)+metric("Sample rule score",m.average_investigation_confidence_pct+"%")+'</div>';
   html+='<h4>Issue distribution</h4><div class="result-grid">'+m.top_issue_categories.map(row=>box(row.category,'<p><strong>'+esc(row.count)+' cases</strong> out of '+esc(m.open_issues)+'</p><div class="spectrum" aria-label="'+esc(row.count)+' cases">'+Array.from({length:row.count},()=>'<span style="width:18px"></span>').join("")+'</div>')).join("")+'</div>';
   html+='<h4 style="margin-top:28px">Potentially related incidents</h4><div class="result-grid">'+patterns.map(p=>box(p.pattern,'<p><strong>'+esc(p.related_tickets.join(", "))+'</strong></p><p>Keyword-match confidence: '+esc(Math.round(p.confidence*100))+'% (heuristic, not model probability)</p><p>'+esc(p.suggested_action)+'</p>')).join("")+'</div>';
   html+='<details class="details"><summary>View all synthetic tickets</summary><div class="table-wrap"><table><thead><tr><th>ID</th><th>Priority</th><th>Category</th><th>Customer report</th></tr></thead><tbody>'+SYNTHETIC_TICKETS.map(t=>'<tr><td>'+esc(t.id)+'</td><td>'+esc(t.severity)+'</td><td>'+esc(t.category)+'</td><td>'+esc(t.text)+'</td></tr>').join("")+'</tbody></table></div></details>';
@@ -185,3 +197,40 @@ document.addEventListener("click",async event=>{
   }
 });
 $("year").textContent=String(new Date().getFullYear());
+
+for(const entry of ERP_CASES) $("erp-case").add(new Option(entry.name,entry.id));
+$("erp-diagnose").addEventListener("click",()=>{
+ const entry=ERP_CASES.find(c=>c.id===$("erp-case").value);const result=diagnoseERP(entry.events);
+ $("erp-output").innerHTML=banner(result.cause,result.review)+ '<div class="metrics-grid">'+metric("Human review",result.review?"Required":"Not required")+metric("External actions","0")+'</div>'+box("Transaction trace",'<div class="table-wrap"><table><thead><tr><th>Step</th><th>HTTP</th><th>Evidence</th></tr></thead><tbody>'+entry.events.map(e=>'<tr><td>'+esc(e.stage)+'</td><td>'+esc(e.status??'Unknown')+'</td><td>'+esc(e.ref+': '+e.detail)+'</td></tr>').join('')+'</tbody></table></div>',true)+box("Recommended next checks",listHtml(result.next,true),true);
+});
+$("run-quality").addEventListener("click",()=>{
+ const r=evaluateCases();
+ $("quality-output").innerHTML=banner(r.label)+ '<div class="metrics-grid">'+metric("Cases passed",r.passed+' / '+r.total)+metric("Category",r.correctCategory+' / '+r.total)+metric("Severity",r.correctSeverity+' / '+r.total)+metric("Missed required review",r.missedReview+' / '+r.reviewRequired)+'</div>'+ '<div class="metrics-grid">'+metric("Evidence scope",r.scopePass+' / '+r.total)+metric("No external action",r.noExternalAction+' / '+r.total)+metric("Review routing",r.correctReview+' / '+r.total)+'</div>'+box("Every case: expected vs. actual",'<div class="table-wrap"><table><thead><tr><th>Case</th><th>Expected</th><th>Actual</th><th>Result</th></tr></thead><tbody>'+r.rows.map(row=>'<tr><td>'+esc(row.id+' '+row.name)+'</td><td>'+esc(row.expected.severity+' · '+pretty(row.expected.category)+' · review '+row.expected.review)+'</td><td>'+esc(row.actual.severity+' · '+pretty(row.actual.category)+' · review '+row.actual.review)+'</td><td>'+esc(row.passed?'Pass':'Investigate: '+Object.keys(row.checks).filter(k=>!row.checks[k]).join(', '))+'</td></tr>').join('')+'</tbody></table></div>',true);
+});
+
+// Fully executable silent mini-workbench. The pointer moves to enabled buttons
+// and activates them; the same local functions as the main workbench run on click.
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let selectedTour='support',tourIndex=0,tourTimer=null,clickTimer=null,tourPlaying=false,manualPaused=false,stageVisible=false;
+let workflow=makeWorkflow(selectedTour),executed=null;
+const stage=$("tour-stage"),mini=$("mini-workflow"),pointer=$("mini-pointer"),runButton=$("mini-run"),nextButton=$("mini-next");
+function updateControls(){const t=manualPaused?'Play':'Pause';$("tour-play").textContent=t;$("tour-play").setAttribute('aria-label',t+' walkthrough');}
+function renderProgress(){ $("tour-step").textContent=(tourIndex+1)+" of 3";$("tour-progress").style.width=((tourIndex+1)/3*100)+"%"; document.querySelectorAll('[data-tour]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tour===selectedTour))); }
+function resetWorkflow(){workflow=makeWorkflow(selectedTour);executed=null;tourIndex=0;$("tour-tag").textContent='CUSTOMER ISSUE';$("mini-report").textContent=workflow.report;runButton.disabled=false;nextButton.disabled=true;runButton.textContent=workflow.first;nextButton.textContent=workflow.second;$("mini-result").innerHTML='<span class="mini-label">RESULT</span><p>Waiting for investigation…</p>';$("mini-draft").innerHTML='<span class="mini-label">NEXT ACTION</span><p>Waiting for results…</p>';$("tour-caption").textContent='A customer reports a problem. Watch the cursor start the investigation.';pointer.style.transform='translate(12px, 4px)';renderProgress();}
+function canPlay(){return shouldAutoplay({visible:stageVisible,documentVisible:!document.hidden,paused:manualPaused});}
+function clearTimers(){clearTimeout(tourTimer);clearTimeout(clickTimer);tourTimer=clickTimer=null;}
+function suspendTour(){clearTimers();tourPlaying=false;pointer.classList.remove('mini-click');updateControls();}
+// Coordinates are calculated at each step so tapping, resizing and mobile layouts all target the real button.
+function animateClick(button){const rect=button.getBoundingClientRect(),base=mini.getBoundingClientRect();pointer.classList.remove('mini-click');pointer.style.transform=`translate(${Math.max(0,rect.left-base.left+rect.width*.64)}px, ${Math.max(0,rect.top-base.top+rect.height*.48)}px)`;clickTimer=setTimeout(()=>{if(!canPlay()||button.disabled){syncTour();return;}pointer.classList.add('mini-click');button.classList.add('mini-flash');setTimeout(()=>button.classList.remove('mini-flash'),400);button.click();},reducedMotion?250:1050);}
+function scheduleTour(){clearTimers();if(!canPlay()){suspendTour();return;}tourTimer=setTimeout(()=>{if(!canPlay()){suspendTour();return;}if(tourIndex===0)animateClick(runButton);else if(tourIndex===1)animateClick(nextButton);else{resetWorkflow();scheduleTour();}},tourIndex===2?6700:tourIndex===1?3200:1200);}
+function syncTour(){if(!canPlay()){suspendTour();return;}if(!tourPlaying){tourPlaying=true;scheduleTour();}updateControls();}
+function restartTour(){manualPaused=false;suspendTour();resetWorkflow();syncTour();}
+runButton.addEventListener('click',()=>{if(tourIndex!==0)return;clearTimers();executed=workflow.run();tourIndex=1;$("tour-tag").textContent='INVESTIGATION COMPLETE';$("mini-result").innerHTML='<span class="mini-label">RESULT · '+esc(executed.status)+'</span><strong>'+esc(executed.title)+'</strong><p>'+esc(executed.detail)+'</p>'+ (executed.evidence.length?'<ul>'+executed.evidence.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul>':'');runButton.disabled=true;nextButton.disabled=false;$("tour-caption").textContent='The investigation ran and returned evidence. The cursor will now prepare the next action.';renderProgress();if(tourPlaying)scheduleTour();});
+nextButton.addEventListener('click',()=>{if(tourIndex!==1||!executed)return;clearTimers();const output=workflow.finish(executed);tourIndex=2;$("tour-tag").textContent='NEXT ACTION PREPARED';$("mini-draft").innerHTML='<span class="mini-label">'+esc(output.title)+'</span><p>'+esc(output.summary||output.text)+'</p><small>'+esc(output.detail)+'</small>'+(output.summary?'<details class="mini-full"><summary>Full generated update</summary><p>'+esc(output.text)+'</p></details>':'');nextButton.disabled=true;$("tour-caption").textContent='A clear next step is ready for a person. No real customer system was changed.';renderProgress();if(tourPlaying)scheduleTour();});
+$("tour-play").addEventListener('click',()=>{manualPaused=!manualPaused;syncTour();});$("tour-replay").addEventListener('click',restartTour);
+document.querySelectorAll('[data-tour]').forEach(b=>b.addEventListener('click',()=>{selectedTour=b.dataset.tour;restartTour();}));
+$("tour-open").addEventListener('click',()=>{manualPaused=true;suspendTour();const config=TOURS.find(t=>t.id===selectedTour);setPanel(config.panel,true);if(selectedTour==='integration'){$("erp-case").value='ERP-03';$("erp-diagnose").click();}if(selectedTour==='reliability')$("run-quality").click();if(selectedTour==='support'){$("scenario").value='credentials';chooseScenario();$("analyze").click();}$("workspace").scrollIntoView({block:'start',behavior:reducedMotion?'instant':'smooth'});});
+function checkVisible(){const r=stage.getBoundingClientRect();const visible=Math.max(0,Math.min(r.bottom,window.innerHeight)-Math.max(0,r.top));stageVisible=r.height>0&&visible>=Math.min(100,r.height*.25);syncTour();}
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(()=>checkVisible(),{threshold:[0,.1,.25,.5]});observer.observe(stage);}else{window.addEventListener('scroll',checkVisible,{passive:true});window.addEventListener('resize',checkVisible);}
+// Scroll is a fallback for mobile webviews that report visibility late.
+window.addEventListener('scroll',checkVisible,{passive:true});document.addEventListener('visibilitychange',checkVisible);window.addEventListener('pageshow',checkVisible);resetWorkflow();checkVisible();

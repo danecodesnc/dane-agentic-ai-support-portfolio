@@ -492,3 +492,7 @@ See **[INTERVIEW_GUIDE.md](INTERVIEW_GUIDE.md)** for the study guide, 30-second 
 
 **Dane Edwards**  
 Technical Support • Technical Account Management • API/Integration Troubleshooting • Applied AI Automation
+
+## Recruiter-first upgrade (December 2026)
+
+See [PORTFOLIO_UPGRADE.md](PORTFOLIO_UPGRADE.md) for the new synthetic integration lab, measured evaluation, silent walkthroughs, and explicit verification boundaries. This is applied technical support automation with fictional data, not a production deployment or real customer outcome.
